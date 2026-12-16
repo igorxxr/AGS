@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGS Mechanics Blackburn</title>
+<meta name="claude:search" content="A one-page website preview for an independent car repair garage in Blackburn. Drivers book in through a four-step booking card with a yellow UK number plate, check what a symptom might mean, browse services, read FAQs and find the workshop on a map. Graphite and signal red, bold condensed type, no photos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --h:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;
+  --b:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --dark:#15171a;--dark2:#1e2125;--dark3:#2a2e33;--line-d:#33383e;
+  --red:#e1251b;--red-d:#b81c13;--red-l:#fdecea;
+  --paper:#f4f3f0;--ink:#15171a;--mute:#5b6168;--mute-d:#a6acb3;--line:#e2e0db;
+  --plate:#ffd400;--uk:#0b4ea2;--wa:#1fa855;--wa-d:#178a44
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 var(--b);overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.04;margin:0}
+h2{font-size:clamp(36px,4.6vw,56px)}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ff8a80;outline-offset:2px}
+.band{padding-block:clamp(56px,7vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.i{width:22px;height:22px;flex:none}
+.lead{font-size:clamp(17px,1.5vw,20px)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:8px;border:2px solid transparent;font:700 19px/1 var(--h);letter-spacing:.02em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.btn .i{width:20px;height:20px}
+.red{background:var(--red);color:#fff}.red:hover{background:var(--red-d)}
+.wa{background:var(--wa);color:#fff}.wa:hover{background:var(--wa-d)}
+.line{border-color:rgba(255,255,255,.32);color:#fff;background:transparent}.line:hover{border-color:#fff}
+.inkb{background:var(--ink);color:#fff}.inkb:hover{background:#000}
+.white{background:#fff;color:var(--ink)}.white:hover{background:#f0efec}
+.plain{background:transparent;color:var(--mute);border-color:var(--line)}.plain:hover{color:var(--ink);border-color:#c9c6bf}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* top */
+.demo{background:#fff1b8;color:#4a3b00;font-size:14px;text-align:center;padding:8px 16px}
+.topbar{background:var(--dark2);color:var(--mute-d);font-size:14px}
+.topbar .wrap{display:flex;gap:28px;align-items:center;min-height:40px;padding-inline:max(5vw,16px)}
+.topbar span{display:inline-flex;align-items:center;gap:8px}
+.topbar .i{width:16px;height:16px;color:#ff6b61}
+.topbar .r{margin-left:auto;color:#fff}
+.topbar .r b{color:#ffc53d}
+@media(max-width:900px){.topbar{display:none}}
+header{position:sticky;top:0;z-index:30;background:rgba(21,23,26,.97);backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid var(--line-d)}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:72px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.mark{display:grid;place-items:center;width:46px;height:46px;border-radius:9px;background:var(--red);font:800 21px/1 var(--h);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.logo b{display:block;font:800 24px/1 var(--h)}
+.logo small{display:block;color:var(--mute-d);font-size:13px;margin-top:4px}
+nav{display:flex;gap:26px}
+nav a{color:#d3d7db;text-decoration:none;font-weight:500}
+nav a:hover{color:#fff}
+header .btn{min-height:46px;padding:0 18px}
+@media(max-width:1020px){nav{display:none}}
+.logo b{white-space:nowrap}
+@media(max-width:480px){header .btn span{display:none}header .btn{padding:0 13px}.logo small{display:none}.logo b{font-size:21px}.mark{width:42px;height:42px;font-size:19px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--dark);color:#fff}
+@media(min-width:961px){.hero{background:linear-gradient(90deg,var(--dark) 0 64%,var(--red) 64% 100%)}}
+.ags{position:absolute;right:-.04em;bottom:-.24em;font:800 clamp(220px,25vw,380px)/1 var(--h);color:rgba(0,0,0,.14);pointer-events:none;user-select:none}
+@media(max-width:960px){.ags{display:none}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(32px,6vw,96px);align-items:center}
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:99px;background:var(--dark3);color:#e4e7ea;font-size:14px;font-weight:600;margin-bottom:22px}
+.pill .i{width:16px;height:16px;color:#ff6b61}
+.hero h1{font-size:clamp(50px,6vw,88px);line-height:.95;max-width:9.5em}
+.hero h1 em{font-style:normal;color:#ff5a4f}
+.hero .lead{color:#c3c8cd;max-width:31em;margin:24px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line-d)}
+.trust>*{display:flex;align-items:center;gap:12px;text-decoration:none;color:#dfe2e5;font-size:15px;line-height:1.3}
+.trust .i{color:#ff6b61}
+.g{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#4285f4;font:800 21px/1 Arial,sans-serif;flex:none}
+.trust strong{font:800 30px/1 var(--h);color:#fff}
+.stars{color:#ffc53d;letter-spacing:1px}
+
+/* booking card */
+.bk{background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 34px 80px rgba(0,0,0,.38);padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:18px;min-height:500px}
+.bk-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.bk-top b{font:800 26px/1.1 var(--h)}
+.bk-top span{font-size:14px;color:var(--mute);white-space:nowrap}
+.prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.prog span{height:6px;border-radius:3px;background:#ebe9e4;transition:background .2s}
+.prog span.on{background:var(--red)}
+.step{display:flex;flex-direction:column;gap:14px}
+.step h3{font-size:32px}
+.hint{color:var(--mute);font-size:15px}
+.plate{display:flex;align-items:stretch;background:var(--plate);border:2px solid #111;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),0 4px 0 rgba(0,0,0,.18)}
+.plate i{display:grid;place-items:center;align-content:center;gap:2px;width:38px;flex:none;background:var(--uk);color:#fff;font:700 13px/1 var(--b);font-style:normal}
+.plate input{flex:1;width:100%;border:0;background:transparent;color:#111;text-align:center;text-transform:uppercase;font:800 38px/1 var(--h);letter-spacing:.07em;padding:10px;min-height:66px}
+.plate input::placeholder{color:rgba(17,17,17,.3)}
+.plate input:focus{outline:none}
+.plate:focus-within{outline:3px solid #ff8a80;outline-offset:3px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#faf9f7;font-weight:600;font-size:15px;line-height:1.2;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.opt .i{width:20px;height:20px;color:var(--red)}
+.opt:hover{border-color:#c9c6bf}
+.opt[aria-pressed=true]{border-color:var(--red);background:var(--red-l)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.days .opt{flex-direction:column;justify-content:center;gap:2px;text-align:center;min-height:66px}
+.days b{font:800 21px/1 var(--h)}
+.days small{color:var(--mute);font-size:13px;font-weight:500}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg .opt{justify-content:center}
+.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+.f input,.f textarea{font:16px var(--b);color:var(--ink);background:#faf9f7;border:2px solid var(--line);border-radius:10px;padding:12px 14px;min-height:50px;width:100%}
+.f textarea{min-height:84px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--red)}
+.err{color:#b3170e;font-size:14px;font-weight:600}
+.err:empty{display:none}
+.bk-nav{display:flex;gap:10px;margin-top:auto}
+.bk-nav .red{flex:1}
+.done{align-items:flex-start}
+.tick{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e4f5e9;color:#1d7a3a}
+.tick .i{width:28px;height:28px}
+.sum{display:grid;gap:0;margin:0;width:100%;border-top:1px solid var(--line)}
+.sum div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.sum dt{color:var(--mute);font-size:14px}
+.sum dd{margin:0;font-weight:600}
+.mini{display:inline-block;background:var(--plate);border:2px solid #111;border-radius:5px;padding:2px 10px;font:800 20px/1.2 var(--h);letter-spacing:.06em}
+.note{font-size:14px;color:var(--mute)}
+
+/* sections */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:40px}
+.head p{color:var(--mute);max-width:30em}
+.svcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svcs{grid-template-columns:minmax(0,1fr)}}
+.svc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.svc:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(21,23,26,.1);border-color:#d6d3cc}
+.ico{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--red-l);color:var(--red);margin-bottom:18px}
+.ico .i{width:28px;height:28px}
+.svc h3{font-size:26px;margin-bottom:8px}
+.svc p{color:var(--mute);font-size:15.5px;flex:1;margin-bottom:16px}
+.link{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:44px;padding:0;border:0;background:none;color:var(--red);font:700 18px/1 var(--h);letter-spacing:.02em;cursor:pointer}
+.link .i{width:18px;height:18px;transition:transform .15s}
+.link:hover .i{transform:translateX(3px)}
+
+.sym{background:var(--dark);color:#fff}
+.sym .head p{color:var(--mute-d)}
+.sym-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.sym-g{grid-template-columns:minmax(0,1fr)}}
+.sym-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:420px){.sym-list{grid-template-columns:minmax(0,1fr)}}
+.sym-list button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:12px 16px;border:2px solid var(--line-d);border-radius:12px;background:var(--dark2);color:#e4e7ea;font-weight:600;line-height:1.25;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.sym-list button .i{width:18px;height:18px;color:var(--mute-d)}
+.sym-list button:hover{border-color:#4a5058}
+.sym-list button[aria-pressed=true]{border-color:var(--red);background:#2a1715;color:#fff}
+.sym-list button[aria-pressed=true] .i{color:#ff6b61}
+.res{background:var(--dark2);border:1px solid var(--line-d);border-radius:18px;padding:clamp(24px,3vw,36px);display:grid;gap:22px}
+.res h3{font-size:clamp(30px,3vw,40px)}
+.res h4{margin:0 0 6px;font-size:14px;font-weight:600;color:#ff8a80}
+.res p{color:#d3d7db}
+.res .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding-top:22px;border-top:1px solid var(--line-d)}
+.badge{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600}
+.badge .i{color:#ff6b61}
+.res small{color:var(--mute-d);font-size:13.5px}
+
+.why-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:960px){.why-g{grid-template-columns:minmax(0,1fr)}}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;list-style:none;padding:0;margin:40px 0 0}
+@media(max-width:600px){.pts{grid-template-columns:minmax(0,1fr)}}
+.pts .ico{width:48px;height:48px;margin-bottom:14px;background:var(--red);color:#fff}
+.pts .ico .i{width:24px;height:24px}
+.pts b{display:block;font:800 24px/1.1 var(--h);margin-bottom:6px}
+.pts p{color:var(--mute)}
+.gcard{position:relative;overflow:hidden;background:var(--dark);color:#fff;border-radius:20px;padding:clamp(30px,4vw,48px);text-align:center}
+.gcard::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:30px solid rgba(225,37,27,.3)}
+.gcard .g{margin:0 auto 14px;width:48px;height:48px;font-size:26px}
+.gcard .big{font:800 clamp(96px,11vw,136px)/.9 var(--h)}
+.gcard .stars{font-size:30px;letter-spacing:3px;margin:10px 0 8px}
+.gcard p{color:var(--mute-d);margin-bottom:26px}
+
+.how{background:#fff;border-block:1px solid var(--line)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.steps::before{content:"";position:absolute;left:28px;right:12%;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{position:relative}
+.n{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;font:800 26px/1 var(--h);margin-bottom:18px;box-shadow:0 0 0 8px #fff}
+.steps li:first-child .n{background:var(--red)}
+.steps b{display:block;font:800 25px/1.1 var(--h);margin-bottom:8px}
+.steps p{color:var(--mute)}
+
+.mot{background:var(--red);color:#fff}
+.mot.band{padding-block:clamp(40px,5vw,64px)}
+.mot .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+.mot h2{font-size:clamp(32px,3.8vw,46px)}
+.mot p{color:#ffe1de;margin-top:8px;max-width:34em}
+
+.faq-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:900px){.faq-g{grid-template-columns:minmax(0,1fr)}}
+.faq-g>div>p{color:var(--mute);margin:18px 0 26px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details[open]{border-color:#d6d3cc}
+summary{list-style:none;cursor:pointer;position:relative;padding:20px 60px 20px 22px;font:700 22px/1.2 var(--h)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:22px;top:50%;width:12px;height:12px;border-right:3px solid var(--red);border-bottom:3px solid var(--red);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-20%) rotate(-135deg)}
+details p{padding:0 22px 22px;color:var(--mute)}
+
+.contact{background:var(--dark);color:#fff}
+.con-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);align-items:stretch}
+@media(max-width:900px){.con-g{grid-template-columns:minmax(0,1fr)}}
+.con-g h2{margin-bottom:28px}
+.cards{display:grid;gap:12px}
+.cc{display:flex;gap:16px;align-items:flex-start;background:var(--dark2);border:1px solid var(--line-d);border-radius:14px;padding:18px 20px}
+.cc .i{color:#ff6b61;margin-top:2px}
+.cc b{display:block;font:800 21px/1.15 var(--h);margin-bottom:2px}
+.cc span{color:var(--mute-d);font-size:15px}
+.cc a{color:#fff;font-weight:600}
+.mapbox{border-radius:18px;overflow:hidden;border:1px solid var(--line-d);background:var(--dark2);min-height:420px;line-height:0}
+.mapbox iframe{width:100%;height:100%;min-height:420px;border:0}
+
+footer{background:#0e1012;color:var(--mute-d);font-size:15px}
+footer.band{padding-block:44px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:800px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer .logo{margin-bottom:12px}
+footer h4{margin:0 0 10px;color:#fff;font:700 18px var(--h)}
+footer a{color:#d3d7db;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.copy{grid-column:1/-1;border-top:1px solid #23272b;padding-top:20px;font-size:14px}
+
+.mbar{display:none}
+@media(max-width:640px){
+  .mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:40}
+  .mbar .btn{padding:0 8px;min-height:52px;box-shadow:0 10px 28px rgba(0,0,0,.35);font-size:18px}
+  footer.band{padding-bottom:100px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Demo preview of a new website for AGS Mechanics Ltd. Service descriptions, answers and opening hours are examples to confirm with the owner.</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><svg class="i" data-i="pin"></svg>Regents View, Blackburn BB1 8QQ</span>
+    <span><svg class="i" data-i="clock"></svg>Workshop opens 08:30</span>
+    <span class="r"><b>★ 4.8</b> from 57 Google reviews</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark">AGS</span><span><b>AGS Mechanics</b><small>Car repairs · Blackburn</small></span></a>
+    <nav><a href="#services">Services</a><a href="#symptoms">Car trouble?</a><a href="#why">Why AGS</a><a href="#faq">FAQ</a><a href="#contact">Find us</a></nav>
+    <a class="btn red" href="tel:+447799762195"><svg class="i" data-i="phone"></svg><span>07799 762195</span></a>
+  </div>
+</header>
+
+<section class="hero band" id="top">
+  <div class="ags" aria-hidden="true">AGS</div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><svg class="i" data-i="pin"></svg>Little Harwood, Blackburn</span>
+      <h1>Car repairs in Blackburn, <em>done properly.</em></h1>
+      <p class="lead">From a warning light to a full engine rebuild. We find the real fault, agree the price with you first and get you back on the road.</p>
+      <div class="cta">
+        <a class="btn red" href="tel:+447799762195"><svg class="i" data-i="phone"></svg>Call 07799 762195</a>
+        <a class="btn line" href="https://wa.me/447799762195" target="_blank" rel="noopener"><svg class="i" data-i="wa"></svg>WhatsApp us</a>
+      </div>
+      <div class="trust">
+        <a href="https://www.google.com/maps/search/?api=1&query=AGS%20MECHANICS%20LTD%20Blackburn" target="_blank" rel="noopener"><span class="g">G</span><strong>4.8</strong><span><span class="stars">★★★★★</span><br>57 Google reviews</span></a>
+        <span><svg class="i" data-i="quote"></svg>Price agreed<br>before any work</span>
+        <span><svg class="i" data-i="wrench"></svg>All makes,<br>petrol and diesel</span>
+      </div>
+    </div>
+
+    <form class="bk" id="book" novalidate aria-label="Booking request">
+      <div class="bk-top"><b>Book your car in</b><span id="stepTxt">Step 1 of 4</span></div>
+      <div class="prog" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+
+      <div class="step" data-step="1">
+        <h3>What's your reg?</h3>
+        <label class="plate" for="reg"><i>UK</i><input id="reg" name="reg" maxlength="8" placeholder="AB12 CDE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Registration number"></label>
+        <p class="hint">So we know exactly which car is coming in.</p>
+      </div>
+
+      <div class="step" data-step="2" hidden>
+        <h3>What does it need?</h3>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="step" data-step="3" hidden>
+        <h3>When suits you?</h3>
+        <div class="days" id="days"></div>
+        <div class="seg" id="tod">
+          <button type="button" class="opt" data-t="Morning" aria-pressed="true">Morning</button>
+          <button type="button" class="opt" data-t="Afternoon" aria-pressed="false">Afternoon</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="4" hidden>
+        <h3>Where do we call you?</h3>
+        <label class="f">Your name<input id="name" name="name" autocomplete="name"></label>
+        <label class="f">Phone number<input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="07…"></label>
+        <label class="f">Anything we should know? (optional)<textarea id="note" name="note" placeholder="Noises, warning lights, when it happens"></textarea></label>
+      </div>
+
+      <div class="step done" data-step="5" hidden>
+        <span class="tick"><svg class="i" data-i="check"></svg></span>
+        <h3>Request ready</h3>
+        <dl class="sum" id="sum"></dl>
+        <p class="note">On the live site this goes straight to AGS, who call you to confirm the time. This demo sends nothing.</p>
+      </div>
+
+      <p class="err" id="err" role="alert"></p>
+      <div class="bk-nav">
+        <button type="button" class="btn plain" id="back" hidden>Back</button>
+        <button type="submit" class="btn red" id="next">Next<svg class="i" data-i="arrow"></svg></button>
+        <button type="button" class="btn plain" id="again" hidden>Book another car</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>What we fix</h2>
+      <p>Any make, any age. Tap a job to start a booking, or call and tell us what the car is doing.</p>
+    </div>
+    <div class="svcs" id="svcs"></div>
+  </div>
+</section>
+
+<section class="sym band" id="symptoms">
+  <div class="wrap">
+    <div class="head">
+      <h2>What's your car doing?</h2>
+      <p>Pick a symptom to see what it usually means and how we would sort it.</p>
+    </div>
+    <div class="sym-g">
+      <div class="sym-list" id="symList"></div>
+      <div class="res" aria-live="polite">
+        <h3 id="sTitle">Engine warning light</h3>
+        <div><h4>What it usually means</h4><p id="sCause"></p></div>
+        <div><h4>What we would do</h4><p id="sFix"></p></div>
+        <div class="row">
+          <button type="button" class="btn red" id="sBook">Book a check for this</button>
+          <span class="badge"><svg class="i" data-i="wrench"></svg><span id="sSvc"></span></span>
+        </div>
+        <small>A guide only. We confirm the real fault with the car in front of us.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap why-g">
+    <div>
+      <h2>Why Blackburn drivers come back to AGS</h2>
+      <ul class="pts">
+        <li><span class="ico"><svg class="i" data-i="shield"></svg></span><b>Honest diagnosis</b><p>We show you what is wrong and tell you what can wait. No jobs you do not need.</p></li>
+        <li><span class="ico"><svg class="i" data-i="quote"></svg></span><b>Price agreed first</b><p>A clear quote before work starts. If we find anything else, we call you before doing it.</p></li>
+        <li><span class="ico"><svg class="i" data-i="engine"></svg></span><b>Proper mechanical work</b><p>Engines, timing, clutches and gearboxes, not just fast-fit parts.</p></li>
+        <li><span class="ico"><svg class="i" data-i="pin"></svg></span><b>Local and easy to reach</b><p>In Little Harwood, a short drive from Blackburn town centre.</p></li>
+      </ul>
+    </div>
+    <div class="gcard">
+      <span class="g">G</span>
+      <div class="big">4.8</div>
+      <div class="stars">★★★★★</div>
+      <p>Rated by 57 customers on Google</p>
+      <a class="btn red" href="https://www.google.com/maps/search/?api=1&query=AGS%20MECHANICS%20LTD%20Blackburn" target="_blank" rel="noopener">Read our Google reviews</a>
+    </div>
+  </div>
+</section>
+
+<section class="how band" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>How a repair works</h2>
+      <p>No surprises on the bill. Nothing gets done without your go-ahead.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n">1</span><b>Book or call</b><p>Tell us the car and what it is doing. We give you the first free slot.</p></li>
+      <li><span class="n">2</span><b>Diagnose</b><p>We find the actual fault, not just the code on the screen.</p></li>
+      <li><span class="n">3</span><b>Quote and approve</b><p>A clear price for parts and labour. You decide.</p></li>
+      <li><span class="n">4</span><b>Repair and collect</b><p>Fixed, road tested and explained when you pick it up.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="mot band">
+  <div class="wrap">
+    <div>
+      <h2>MOT coming up?</h2>
+      <p>Check your MOT date and history free on GOV.UK, then let us look over the common fail points first.</p>
+    </div>
+    <div class="cta">
+      <a class="btn white" href="https://www.gov.uk/check-mot-history" target="_blank" rel="noopener">Check MOT date on GOV.UK</a>
+      <button type="button" class="btn inkb" data-book="premot">Book a pre-MOT check</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq-g">
+    <div>
+      <h2>Questions drivers ask</h2>
+      <p>Anything else, just ring. You will speak to the mechanic, not a call centre.</p>
+      <a class="btn red" href="tel:+447799762195"><svg class="i" data-i="phone"></svg>07799 762195</a>
+    </div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap con-g">
+    <div>
+      <h2>Find the workshop</h2>
+      <div class="cards">
+        <div class="cc"><svg class="i" data-i="pin"></svg><div><b>AGS Mechanics Ltd</b><span>Regents View, Blackburn BB1 8QQ<br><a href="https://www.google.com/maps/dir/?api=1&destination=AGS%20MECHANICS%20LTD%2C%20Blackburn%20BB1%208QQ" target="_blank" rel="noopener">Get directions</a></span></div></div>
+        <div class="cc"><svg class="i" data-i="phone"></svg><div><b><a href="tel:+447799762195">07799 762195</a></b><span>Call or WhatsApp. Quickest way to book.</span></div></div>
+        <div class="cc"><svg class="i" data-i="clock"></svg><div><b>Opens 08:30</b><span>Full opening hours to be added.</span></div></div>
+      </div>
+    </div>
+    <div class="mapbox">
+      <iframe title="Map showing AGS Mechanics in Blackburn" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=AGS%20MECHANICS%20LTD%2C%20Regents%20View%2C%20Blackburn%20BB1%208QQ&z=15&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><span class="mark">AGS</span><span><b style="color:#fff">AGS Mechanics</b><small>Car repairs · Blackburn</small></span></a>
+      <p>Independent car repairs, servicing and diagnostics in Little Harwood, Blackburn.</p>
+    </div>
+    <div><h4>Services</h4><ul id="fsvc"></ul></div>
+    <div><h4>Visit</h4><ul><li>Regents View</li><li>Blackburn BB1 8QQ</li><li><a href="#contact">Map and directions</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="tel:+447799762195">07799 762195</a></li><li><a href="https://wa.me/447799762195" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#top">Book online</a></li></ul></div>
+    <div class="copy">© 2026 AGS Mechanics Ltd</div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn red" href="tel:+447799762195">Call</a>
+  <a class="btn wa" href="https://wa.me/447799762195" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn white" href="#top" id="mBook">Book</a>
+</div>
+
+<script>
+{
+  const I = {
+    phone:'<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+    pin:'<path d="M12 21s-7-7.4-7-12a7 7 0 0 1 14 0c0 4.6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    wa:'<path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-1.9-1.3-2.3-2.3l.9-1-1-2z"/>',
+    arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+    check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    quote:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>',
+    wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+    shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    diag:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 12l2.5-3 2.5 3 2-2 3 3M8 21h8M12 17v4"/>',
+    service:'<path d="M4 18h10l3-6h3"/><path d="M7 18v-5h6v5M10 13V9h-2M17 12l-2-4"/><path d="M20 15.5c0 1-.7 1.8-1.5 1.8S17 16.5 17 15.5c0-1 1.5-3 1.5-3s1.5 2 1.5 3z"/>',
+    engine:'<path d="M3 10v6M3 13h2M5 9h3l2-2h5v2h2l2 2h2v6h-2l-2 2H9l-2-2H5z"/><path d="M10 4h4M12 4v3"/>',
+    timing:'<circle cx="7" cy="15" r="4"/><circle cx="17" cy="7" r="3"/><path d="M4.2 12.2L14.6 4.9M9.8 17.8L19.4 9.1"/>',
+    brakes:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M6 5.3A9 9 0 0 0 3.6 15"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>',
+    clutch:'<circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v8M12 8v8M18 8v4H6"/>',
+    susp:'<path d="M12 2v3M12 19v3M7 5h10M7 19h10M8 8l8 2-8 2 8 2-8 2"/>',
+    premot:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12.5l2 2 4-4"/>'
+  };
+  const icon = k => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]||''}</svg>`;
+
+  const SV = [
+    ['diag','Diagnostics','Warning lights, limp mode, odd noises. Fault codes read and the real cause found and tested.'],
+    ['service','Servicing','Interim and full services with oil, filters and safety checks to keep your history going.'],
+    ['engine','Engine repairs','Head gaskets, cylinder heads, oil leaks, overheating and full engine rebuilds.'],
+    ['timing','Timing belts and chains','Replaced on time, before a snapped belt does serious damage to the engine.'],
+    ['brakes','Brakes','Pads, discs, calipers and brake fluid. Squealing, grinding or pulling sorted.'],
+    ['clutch','Clutch and gearbox','Slipping clutch, heavy pedal, dual mass flywheel and gearbox faults.'],
+    ['susp','Suspension and steering','Knocks over bumps, worn bushes, broken springs, shocks and steering joints.'],
+    ['premot','Pre-MOT checks','We go over the common fail points so your car goes in ready for its MOT.']
+  ];
+  const name = id => (SV.find(s => s[0] === id) || [,''])[1];
+
+  const SY = [
+    ['Engine warning light','Usually a sensor, misfire or emissions fault the engine computer has logged. A flashing light means stop driving and call us.','We read the fault codes, then test the parts they point to, so you only pay for the real fix.','diag'],
+    ['Squealing or grinding brakes','Worn pads or discs. Grinding often means the pads are down to the metal and are damaging the discs.','We measure the pads and discs, check calipers and fluid, and quote for exactly what is worn.','brakes'],
+    ['Knocking over bumps','Worn drop links, bushes, ball joints or shock absorbers. Common on pothole-heavy roads.','We get it on the ramp, find the worn part and replace it. Often an MOT fail if left.','susp'],
+    ['Clutch slipping or heavy','Revs rise but the car does not pick up, or the pedal feels heavy. A worn clutch, flywheel or hydraulic fault.','We road test it, check the hydraulics and quote for the clutch kit or flywheel if it is needed.','clutch'],
+    ['Overheating or losing coolant','A leak, a failing water pump or thermostat, or in worse cases the head gasket.','We pressure test the cooling system to find the leak before it damages the engine.','engine'],
+    ['Smoke from the exhaust','Blue smoke means burning oil. Thick white smoke that smells sweet can mean coolant in the engine. Black smoke means too much fuel.','We check for leaks and test compression to find out what is burning and why.','engine'],
+    ['Car will not start','Most often a flat battery or a failing starter motor, sometimes a fuel or ignition fault.','We test the battery, charging and starting system first, as that is the usual cause.','diag'],
+    ['Service overdue','Old oil and clogged filters wear the engine faster and hurt the car’s value.','An interim or full service with oil, filters and safety checks, recorded in your history.','service']
+  ];
+
+  const FAQ = [
+    ['Do you work on all makes and models?','Yes. Petrol and diesel cars and small vans from all the common makes.'],
+    ['Can you look at my car the same day?','Often, for diagnostics and smaller jobs. Call first and we will tell you the earliest slot.'],
+    ['Will I get a price before you start?','Always. We diagnose, explain what is needed and give you a price. Nothing is done without your go-ahead.'],
+    ['Do you do pre-MOT checks?','Yes. We check the common fail points so your car goes in ready and you avoid a retest.'],
+    ['Where are you?','Regents View, Little Harwood, Blackburn BB1 8QQ. The map at the bottom of the page has directions.']
+  ];
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (const el of document.querySelectorAll('svg[data-i]')) el.outerHTML = icon(el.dataset.i);
+
+  $('svcs').innerHTML = SV.map(([id,t,d]) =>
+    `<article class="svc"><span class="ico">${icon(id)}</span><h3>${t}</h3><p>${d}</p><button type="button" class="link" data-book="${id}">Book this ${icon('arrow')}</button></article>`).join('');
+  $('chips').innerHTML = SV.map(([id,t]) => `<button type="button" class="opt" data-s="${id}" aria-pressed="false">${icon(id)}<span>${t}</span></button>`).join('');
+  $('fsvc').innerHTML = SV.slice(0,6).map(([id,t]) => `<li><a href="#services">${t}</a></li>`).join('');
+  $('faqs').innerHTML = FAQ.map(([q,a],i) => `<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+  // next six weekdays from tomorrow
+  const days = [], d = new Date();
+  while (days.length < 6) {
+    d.setDate(d.getDate() + 1);
+    const w = d.getDay();
+    if (w > 0 && w < 6) days.push(new Date(d));
+  }
+  $('days').innerHTML = days.map(x => {
+    const wd = x.toLocaleDateString('en-GB',{weekday:'short'});
+    const dm = x.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    return `<button type="button" class="opt" data-d="${wd} ${dm}" aria-pressed="false"><b>${wd}</b><small>${dm}</small></button>`;
+  }).join('');
+
+  // booking
+  const S = {step:1, svc:'', day:'', tod:'Morning'};
+  const steps = [...document.querySelectorAll('.step')];
+  const bars = [...document.querySelectorAll('.prog span')];
+  const err = $('err');
+  const press = (wrap, attr, val) => { for (const b of wrap.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset[attr] === val); };
+
+  function go(n, focus) {
+    S.step = n;
+    steps.forEach(el => el.hidden = +el.dataset.step !== n);
+    bars.forEach((b,i) => b.classList.toggle('on', i < Math.min(n,4)));
+    $('stepTxt').textContent = n < 5 ? `Step ${n} of 4` : 'All done';
+    $('back').hidden = n === 1 || n === 5;
+    $('next').hidden = n === 5;
+    $('again').hidden = n !== 5;
+    $('next').innerHTML = n === 4 ? 'Send request' : 'Next' + icon('arrow');
+    err.textContent = '';
+    if (focus) {
+      const t = steps[n-1].querySelector('input, button');
+      if (t) setTimeout(() => t.focus({preventScroll:true}), reduce ? 0 : 350);
+    }
+  }
+
+  function check(n) {
+    if (n === 1 && $('reg').value.replace(/\s/g,'').length < 2) return 'Pop your reg in so we know which car is coming.';
+    if (n === 2 && !S.svc) return 'Pick what the car needs. Not sure? Choose Diagnostics.';
+    if (n === 3 && !S.day) return 'Pick a day that suits you.';
+    if (n === 4) {
+      if (!$('name').value.trim()) return 'Add your name so we know who to ask for.';
+      if ($('phone').value.replace(/\D/g,'').length < 10) return 'Add a phone number we can call you back on.';
+    }
+    return '';
+  }
+
+  $('reg').addEventListener('input', e => {
+    e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g,'').replace(/\s+/g,' ').slice(0,8);
+  });
+  $('chips').addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    S.svc = b.dataset.s; press($('chips'),'s',S.svc); err.textContent = '';
+  });
+  $('days').addEventListener('click', e => {
+    const b = e.target.closest('[data-d]'); if (!b) return;
+    S.day = b.dataset.d; press($('days'),'d',S.day); err.textContent = '';
+  });
+  $('tod').addEventListener('click', e => {
+    const b = e.target.closest('[data-t]'); if (!b) return;
+    S.tod = b.dataset.t; press($('tod'),'t',S.tod);
+  });
+
+  $('book').addEventListener('submit', e => {
+    e.preventDefault();
+    const m = check(S.step);
+    if (m) { err.textContent = m; return; }
+    if (S.step === 4) {
+      const rows = [
+        ['Car', `<span class="mini">${esc($('reg').value.trim())}</span>`],
+        ['Job', esc(name(S.svc))],
+        ['When', esc(`${S.day}, ${S.tod.toLowerCase()}`)],
+        ['Name', esc($('name').value.trim())],
+        ['Phone', esc($('phone').value.trim())]
+      ];
+      $('sum').innerHTML = rows.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    }
+    go(S.step + 1, true);
+  });
+  $('back').addEventListener('click', () => go(Math.max(1, S.step - 1), true));
+  $('again').addEventListener('click', () => {
+    $('book').reset(); S.svc = ''; S.day = ''; S.tod = 'Morning';
+    press($('chips'),'s',''); press($('days'),'d',''); press($('tod'),'t','Morning');
+    go(1, true);
+  });
+
+  function startWith(id) {
+    S.svc = id; press($('chips'),'s',id);
+    go($('reg').value.replace(/\s/g,'').length >= 2 ? 3 : 1, true);
+    $('book').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-book]'); if (b) startWith(b.dataset.book);
+  });
+  $('mBook').addEventListener('click', e => {
+    e.preventDefault();
+    $('book').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+  });
+
+  // symptom checker
+  let cur = 0;
+  $('symList').innerHTML = SY.map(([t],i) => `<button type="button" data-y="${i}" aria-pressed="${i===0}"><span>${t}</span>${icon('arrow')}</button>`).join('');
+  function showSym(i) {
+    cur = i;
+    const [t,c,f,s] = SY[i];
+    $('sTitle').textContent = t; $('sCause').textContent = c; $('sFix').textContent = f;
+    $('sSvc').textContent = name(s);
+    press($('symList'),'y',String(i));
+  }
+  $('symList').addEventListener('click', e => {
+    const b = e.target.closest('[data-y]'); if (b) showSym(+b.dataset.y);
+  });
+  $('sBook').addEventListener('click', () => startWith(SY[cur][3]));
+  showSym(0);
+}
+</script>
+</body>
+</html>
